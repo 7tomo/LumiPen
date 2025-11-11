@@ -1,0 +1,75 @@
+/* Graffiti.css */
+
+/* Общий контейнер */
+.graffiti-root {
+  background-color: #f8f9fa;
+}
+
+/* Панель инструментов */
+.graffiti-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Активная кнопка (дополнительная подсветка к Bootstrap) */
+.btn.active,
+.btn:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.5);
+}
+
+/* Холст */
+.graffiti-canvas-wrap {
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* При наведении — лёгкая тень */
+.graffiti-canvas-wrap:hover {
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Плавные переходы для кнопок и элементов */
+button,
+input,
+canvas {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Цветовая палитра — убрать стандартную рамку */
+input[type="color"] {
+  border: none;
+  padding: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+}
+
+/* Слайдер толщины */
+input[type="range"] {
+  cursor: pointer;
+}
+
+/* Адаптивность */
+@media (max-width: 576px) {
+  .graffiti-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Индикатор автосохранения — фикс дёргания интерфейса */
+.autosave-indicator {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 0.85rem;
+  color: #6c757d;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.autosave-indicator.show { opacity: 1; }
+
+/* По желанию: аккуратные тени у панели/холста уже есть через классы Bootstrap */

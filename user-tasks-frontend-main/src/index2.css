@@ -1,0 +1,143 @@
+/* === Общие стили === */
+body {
+  background: #fafafa;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* === Кнопки === */
+.btn {
+  border-radius: 4px;
+  border: none;
+  background: #efefef;
+  color: #555;
+  font-weight: 500;
+  padding: 8px 14px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+  background: #e0e0e0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.btn-primary {
+  background: #bd081c; /* фирменный красный Pinterest */
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #a50718;
+}
+
+/* === Карточки === */
+.card {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+.card-header {
+  background: #fff;
+  font-weight: bold;
+  padding: 12px 16px;
+}
+
+/* === Формы === */
+.form-control {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus {
+  border-color: #bd081c;
+  box-shadow: 0 0 0 3px rgba(189,8,28,0.15);
+  outline: none;
+}
+
+/* === Алерты === */
+.alert {
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.alert-primary {
+  background: #fbe9eb;
+  color: #a50718;
+}
+.alert-success {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+.alert-danger {
+  background: #fdecea;
+  color: #c62828;
+}
+
+/* === Модальные окна === */
+.modal-content {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+/* === Навигация === */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 8px 16px;
+}
+.nav-link {
+  color: #555;
+  font-weight: 500;
+  padding: 6px 10px;
+}
+.nav-link:hover {
+  color: #bd081c;
+}
+
+/* === Таблицы === */
+.table {
+  background: #fff;
+  border: 1px solid #eee;
+}
+.table th {
+  background: #fafafa;
+  font-weight: 600;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #fcfcfc;
+}
+.table-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* === Списки и выпадающие меню === */
+.list-group-item {
+  background: #fff;
+  border-color: #eee;
+}
+.list-group-item:hover {
+  background: #f9f9f9;
+}
+.dropdown-menu {
+  background: #fff;
+  border: 1px solid #eee;
+}
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+/* === Плавные переходы === */
+* {
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}

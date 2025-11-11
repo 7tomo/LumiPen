@@ -1,0 +1,77 @@
+/* === Общие стили === */
+body {
+  /* background: linear-gradient(135deg, rgba(232,237,243,0.6), rgba(184,198,216,0.6)),
+              url('pages/collection/bg/bg.png') center/cover no-repeat; */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #fff;
+}
+
+/* Универсальный класс для Liquid Glass */
+.glass {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25), inset 0 1px 1px rgba(255,255,255,0.4);
+}
+
+/* Кнопки */
+.btn {
+  composes: glass;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  transition: all 0.25s ease;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.5);
+  transform: translateY(-1px);
+}
+
+/* Карточки */
+.card {
+  composes: glass;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+
+/* Формы */
+.form-control {
+  composes: glass;
+  color: #fff;
+}
+.form-control:focus {
+  border-color: rgba(74,99,153,0.6);
+  box-shadow: 0 0 8px rgba(74,99,153,0.5);
+}
+
+/* Навигация */
+.navbar {
+  composes: glass;
+}
+.nav-link {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.nav-link:hover {
+  color: #d0e0ff;
+}
+
+/* Модалки */
+.modal-content {
+  composes: glass;
+}
+
+/* Таблицы */
+.table {
+  composes: glass;
+  color: #fff;
+}
+.table th {
+  background: rgba(255,255,255,0.2);
+}

@@ -1,0 +1,129 @@
+/* Общие переходы */
+.btn,
+.navbar,
+.nav-link,
+.btn-outline-light,
+.btn-primary {
+  transition: background 160ms ease, box-shadow 160ms ease, transform 120ms ease, color 160ms ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Один слой с несколькими фонами */
+  background:
+    /* Рама */
+    linear-gradient(#333, #111) padding-box,
+    /* Внутренний блик */
+    linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,255,255,0) 20%) padding-box,
+    /* Текстура полотна */
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.05) 0,
+      rgba(255,255,255,0.05) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    /* Основной фон полотна */
+    linear-gradient(to bottom, #fefefe 0%, #f5f5f5 100%);
+
+  background-blend-mode: normal, screen, multiply, normal;
+  background-origin: border-box;
+  border: 12px solid #222; /* рамка */
+  border-radius: 8px;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.6), /* тень от биллборда */
+    inset 0 1px 0 rgba(255,255,255,0.8), /* внутренний блик */
+    inset 0 -2px 4px rgba(0,0,0,0.15); /* внутренняя тень снизу */
+}
+
+
+/* Кнопки — глянец и глубина */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.08));
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+  opacity: 0.9;
+}
+.btn:hover::after { opacity: 1; }
+.btn:active::after { opacity: 0.7; }
+
+.btn:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8),
+              0 3px 6px rgba(0,0,0,0.5);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.25);
+}
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(74,99,153,0.35), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+
+/* Навбар — лёгкий блик и тень */
+.navbar {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+}
+.navbar:hover {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85),
+              0 3px 8px rgba(0,0,0,0.35);
+}
+
+/* Ссылки в навбаре — подсветка и линия */
+.nav-link {
+  position: relative;
+}
+.nav-link:hover,
+.nav-link:focus {
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 2px;
+  height: 2px;
+  background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(74,99,153,0.4), rgba(255,255,255,0.9));
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.nav-link:hover::after,
+.nav-link:focus::after { opacity: 1; }
+
+/* Для outline-light кнопки — глянец при наведении */
+.btn-outline-light:hover {
+  color: #fff;
+  background: linear-gradient(to bottom, #4a6399, #2c3e70);
+  border-color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 3px 6px rgba(0,0,0,0.45);
+}
+
+/* Для primary кнопки — чуть ярче при hover */
+.btn-primary:hover {
+  background: linear-gradient(to bottom, #5a7bd8, #3c5bb5);
+}
+
+/* Мягкая анимация для prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .nav-link,
+  .navbar {
+    transition: none !important;
+  }
+}
